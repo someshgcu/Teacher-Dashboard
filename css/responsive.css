@@ -1,0 +1,249 @@
+/* Additional Responsive Utilities */
+
+/* Extra Small Devices (Mobile Phones, <576px) */
+@media (max-width: 575.98px) {
+    /* Typography */
+    h1, .display-1 { font-size: 2rem !important; }
+    h2, .display-2 { font-size: 1.75rem !important; }
+    h3, .display-3 { font-size: 1.5rem !important; }
+    h4, .display-4 { font-size: 1.25rem !important; }
+    h5, .display-5 { font-size: 1.1rem !important; }
+    
+    /* Spacing */
+    .container-fluid { padding: 0.5rem; }
+    
+    /* Cards */
+    .card { margin-bottom: 1rem; }
+    .card-body { padding: 1rem; }
+    
+    /* Buttons */
+    .btn { padding: 0.5rem 1rem; font-size: 0.9rem; }
+    .btn-lg { padding: 0.75rem 1.5rem; font-size: 1rem; }
+    
+    /* Forms */
+    .form-floating > label { font-size: 0.875rem; }
+    .form-control { font-size: 0.9rem; }
+    
+    /* Tables */
+    .table { font-size: 0.85rem; }
+    .table td, .table th { padding: 0.5rem; }
+    
+    /* Navigation */
+    .navbar-brand { font-size: 1.1rem; }
+    
+    /* Statistics Cards */
+    .stat-card h2 { font-size: 1.75rem; }
+    .stat-icon { width: 50px; height: 50px; font-size: 1.25rem; }
+    
+    /* Room Cards */
+    .room-card h5 { font-size: 1rem; }
+    .room-card p { font-size: 0.85rem; }
+    
+    /* Modal */
+    .modal-dialog { margin: 0.5rem; }
+}
+
+/* Small Devices (Tablets, 576px-768px) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    /* Container */
+    .container { max-width: 540px; }
+    
+    /* Grid adjustments */
+    .col-sm-6 { flex: 0 0 50%; max-width: 50%; }
+    
+    /* Cards */
+    .stat-card { margin-bottom: 1.5rem; }
+    
+    /* Forms */
+    .form-floating { margin-bottom: 1rem; }
+    
+    /* Tables */
+    .table-responsive { overflow-x: auto; }
+}
+
+/* Medium Devices (Tablets Landscape, 768px-992px) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    /* Container */
+    .container { max-width: 720px; }
+    
+    /* Navigation */
+    .main-content { margin-top: 75px; }
+    
+    /* Dashboard */
+    .welcome-card { padding: 2rem; }
+    
+    /* Statistics */
+    .stat-card .card-body { padding: 1.5rem; }
+    
+    /* Booking form */
+    .booking-content { padding-top: 90px; }
+}
+
+/* Large Devices (Laptops, 992px-1200px) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    /* Container */
+    .container { max-width: 960px; }
+    
+    /* Sidebar */
+    .luxury-sidebar { width: 250px; }
+    
+    /* Main content with sidebar */
+    .main-content.with-sidebar { margin-left: 250px; }
+    
+    /* Cards grid */
+    .col-lg-4 { flex: 0 0 33.333333%; max-width: 33.333333%; }
+}
+
+/* Extra Large Devices (Desktops, 1200px-1400px) */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+    /* Container */
+    .container { max-width: 1140px; }
+    
+    /* Optimal spacing */
+    .main-content { padding: 2.5rem 0; }
+    
+    /* Cards */
+    .stat-card { margin-bottom: 2rem; }
+}
+
+/* Extra Extra Large Devices (Large Desktops, >1400px) */
+@media (min-width: 1400px) {
+    /* Container */
+    .container { max-width: 1320px; }
+    
+    /* Maximum content width */
+    .auth-container { max-width: 500px; }
+    
+    /* Enhanced spacing */
+    .main-content { padding: 3rem 0; }
+    
+    /* Larger cards */
+    .stat-card .card-body { padding: 2rem; }
+    .stat-icon { width: 70px; height: 70px; font-size: 1.75rem; }
+}
+
+/* Landscape Orientation */
+@media (orientation: landscape) and (max-height: 600px) {
+    /* Reduce vertical spacing */
+    .hero-panel { min-height: 100vh; }
+    .form-panel { padding: 1rem; }
+    .auth-container { padding: 1.5rem; }
+    
+    /* Compact forms */
+    .form-floating { margin-bottom: 0.75rem; }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+    /* Larger touch targets */
+    .btn { min-height: 44px; min-width: 44px; }
+    .form-control { min-height: 44px; }
+    .nav-link { min-height: 44px; }
+    
+    /* Remove hover effects */
+    .stat-card:hover { transform: none; }
+    .room-card:hover { transform: none; }
+}
+
+/* High DPI Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* Sharper borders */
+    .card { border-width: 0.5px; }
+    
+    /* Enhanced shadows */
+    .luxury-card { box-shadow: 0 5px 25px var(--shadow); }
+}
+
+/* Print Styles */
+@media print {
+    /* Hide non-essential elements */
+    .navbar, .sidebar, .btn, .alert, .modal { display: none !important; }
+    
+    /* Optimize for print */
+    body { background: white; }
+    .card { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+    
+    /* Full width */
+    .container, .container-fluid { width: 100%; max-width: 100%; }
+    
+    /* Black text */
+    * { color: black !important; }
+    
+    /* Show URLs */
+    a[href]:after { content: " (" attr(href) ")"; }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Dark Mode Support (Optional) */
+@media (prefers-color-scheme: dark) {
+    /* Uncomment to enable dark mode */
+    /*
+    :root {
+        --isabelline: #2a2a2a;
+        --dun: #1a1a1a;
+        --white: #f5f5f5;
+    }
+    
+    body { background: #1a1a1a; color: #f5f5f5; }
+    .card { background: #2a2a2a; }
+    .form-control { background: #333; color: #f5f5f5; border-color: #444; }
+    */
+}
+
+/* Utility Classes for Responsive Display */
+.mobile-only { display: block; }
+.tablet-only { display: none; }
+.desktop-only { display: none; }
+
+@media (min-width: 576px) {
+    .mobile-only { display: none; }
+    .tablet-only { display: block; }
+}
+
+@media (min-width: 992px) {
+    .tablet-only { display: none; }
+    .desktop-only { display: block; }
+}
+
+/* Responsive Text Alignment */
+.text-xs-center { text-align: center; }
+.text-sm-start { text-align: left; }
+.text-md-start { text-align: left; }
+
+@media (min-width: 576px) {
+    .text-sm-start { text-align: left; }
+}
+
+@media (min-width: 768px) {
+    .text-md-start { text-align: left; }
+}
+
+/* Responsive Spacing Utilities */
+.p-xs-1 { padding: 0.5rem; }
+.p-xs-2 { padding: 1rem; }
+.m-xs-1 { margin: 0.5rem; }
+.m-xs-2 { margin: 1rem; }
+
+@media (min-width: 576px) {
+    .p-sm-3 { padding: 1.5rem; }
+    .m-sm-3 { margin: 1.5rem; }
+}
+
+@media (min-width: 768px) {
+    .p-md-4 { padding: 2rem; }
+    .m-md-4 { margin: 2rem; }
+}
+
+/* Responsive Grid Gaps */
+.g-xs-2 { gap: 0.5rem; }
+.g-sm-3 { gap: 1rem; }
+.g-md-4 { gap: 1.5rem; }
+.g-lg-5 { gap: 2rem; }

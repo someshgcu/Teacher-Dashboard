@@ -1,0 +1,574 @@
+/* Premium Color Palette & Design System */
+:root {
+    --isabelline: #F9F3EF;
+    --dun: #D2C1B6;
+    --indigo-dye: #1B3C53;
+    --white: #FFFFFF;
+    --shadow: rgba(27, 60, 83, 0.1);
+    --shadow-hover: rgba(27, 60, 83, 0.2);
+    --gradient-primary: linear-gradient(135deg, #1B3C53 0%, #2a5a7a 100%);
+    --gradient-light: linear-gradient(135deg, rgba(249, 243, 239, 0.95) 0%, rgba(210, 193, 182, 0.95) 100%);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --spacing-unit: 8px;
+}   
+
+/* Global Styles with Premium Typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, var(--isabelline) 0%, var(--dun) 100%);
+    min-height: 100vh;
+    color: #333;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6, .display-1, .display-2, .display-3, .display-4, .display-5 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+
+/* Dashboard */
+.dashboard-page {
+    background: var(--dun);
+}
+
+.luxury-navbar {
+    background: var(--isabelline) !important;
+    box-shadow: 0 2px 20px var(--shadow);
+    padding: 1rem 0;
+}
+
+.luxury-sidebar {
+    background: var(--isabelline);
+}
+
+.luxury-sidebar .nav-link {
+    color: #333;
+    padding: 1rem 1.5rem;
+    margin: 0.25rem 0;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.luxury-sidebar .nav-link:hover,
+.luxury-sidebar .nav-link.active {
+    background: var(--indigo-dye);
+    color: var(--white);
+}
+
+.main-content {
+    margin-top: 80px;
+    padding: 2rem 0;
+    min-height: calc(100vh - 80px);
+}
+
+.main-content.with-sidebar {
+    margin-left: 0;
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 992px) {
+    body.sidebar-open .main-content.with-sidebar {
+        margin-left: 280px;
+    }
+}
+
+/* Fixed Sidebar */
+.fixed-sidebar {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 280px;
+    height: calc(100vh - 80px);
+    background: var(--isabelline);
+    border-right: 1px solid var(--glass-border);
+    overflow-y: auto;
+    z-index: 1000;
+    padding: 2rem 0;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(-280px);
+}
+
+.fixed-sidebar.open {
+    transform: translateX(0);
+}
+
+/* This is now handled above in the @media query */
+
+.sidebar-header {
+    padding: 0 1.5rem 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-nav {
+    padding: 0 1rem;
+}
+
+.sidebar-nav .nav-link {
+    color: #333;
+    padding: 1rem 1.5rem;
+    margin: 0.25rem 0;
+    border-radius: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 500;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link.active {
+    background: var(--indigo-dye);
+    color: var(--white);
+    transform: translateX(5px);
+}
+
+.sidebar-nav .nav-link i {
+    width: 20px;
+    text-align: center;
+}
+
+.welcome-card {
+    background: var(--gradient-primary);
+    color: var(--white);
+    padding: calc(var(--spacing-unit) * 5);
+    border-radius: 24px;
+    box-shadow: 0 16px 48px rgba(27, 60, 83, 0.25), 0 8px 24px rgba(27, 60, 83, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.welcome-card::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+.stat-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(27, 60, 83, 0.08), 0 2px 8px rgba(27, 60, 83, 0.04);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(27, 60, 83, 0.15), 0 8px 24px rgba(27, 60, 83, 0.08);
+    border-color: rgba(27, 60, 83, 0.2);
+}
+
+.stat-card:hover::before {
+    transform: scaleX(1);
+}
+
+.stat-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--white) !important;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stat-icon.bg-primary { background: var(--indigo-dye) !important; }
+.stat-icon.bg-success { background: var(--indigo-dye) !important; }
+.stat-icon.bg-warning { background: var(--indigo-dye) !important; }
+.stat-icon.bg-info { background: var(--indigo-dye) !important; }
+
+.stat-icon i {
+    color: var(--white) !important;
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.stat-icon::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 18px;
+    background: linear-gradient(45deg, rgba(255,255,255,0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.stat-card:hover .stat-icon::after {
+    opacity: 1;
+}
+
+.luxury-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(27, 60, 83, 0.08), 0 2px 8px rgba(27, 60, 83, 0.04);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.luxury-card .card-header {
+    background: var(--isabelline);
+    border: none;
+    padding: 1.5rem;
+    border-radius: 15px 15px 0 0;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: var(--isabelline);
+    border: none;
+    padding: 1rem;
+    font-weight: 600;
+    color: var(--indigo-dye);
+}
+
+.table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.table tbody tr:hover {
+    background: var(--isabelline);
+    transform: scale(1.01);
+}
+
+/* Booking Page */
+.booking-page {
+    background: var(--dun);
+    min-height: 100vh;
+}
+
+.booking-content {
+    padding-top: 100px;
+    padding-bottom: 3rem;
+}
+
+.step-indicator .nav-link {
+    background: var(--white);
+    border: 2px solid #ddd;
+    color: #999;
+    padding: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.step-indicator .nav-link.active {
+    background: var(--indigo-dye);
+    border-color: var(--indigo-dye);
+    color: var(--white);
+}
+
+.step-indicator .nav-link.active .step-number {
+    background: var(--white);
+    color: var(--indigo-dye);
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ddd;
+    color: #999;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.booking-step {
+    display: none;
+}
+
+.booking-step.active {
+    display: block;
+    animation: fadeInUp 0.5s ease;
+}
+
+.room-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: calc(var(--spacing-unit) * 3);
+    border-radius: 20px;
+    border: 2px solid var(--glass-border);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.room-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 0;
+}
+
+.room-card:hover {
+    border-color: var(--indigo-dye);
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 16px 48px rgba(27, 60, 83, 0.2), 0 8px 24px rgba(27, 60, 83, 0.1);
+}
+
+.room-card:hover::before {
+    opacity: 0.05;
+}
+
+.room-card.selected {
+    border-color: var(--indigo-dye);
+    background: var(--gradient-light);
+    box-shadow: 0 12px 40px rgba(27, 60, 83, 0.15);
+    transform: translateY(-4px);
+}
+
+.room-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.room-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--isabelline);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--indigo-dye);
+    margin: 0 auto 1rem;
+}
+
+.room-features {
+    margin-top: 1rem;
+}
+
+.confirmation-summary {
+    background: var(--isabelline);
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.summary-item {
+    margin-bottom: 1rem;
+}
+
+.summary-item label {
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+}
+
+.summary-item p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+/* Confirmation Page */
+.confirmation-page {
+    background: var(--dun);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+.success-icon {
+    font-size: 5rem;
+    color: #28a745;
+    animation: scaleIn 0.5s ease;
+}
+
+.booking-id {
+    background: var(--isabelline);
+    padding: 1.5rem;
+    border-radius: 15px;
+}
+
+.confirmation-details {
+    background: var(--isabelline);
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.detail-item i {
+    margin-top: 0.25rem;
+}
+
+/* Icon Color Override */
+.text-primary, .facility-item i {
+    color: var(--indigo-dye) !important;
+}
+
+.facility-item {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background: var(--isabelline);
+    border-radius: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.facility-item:hover {
+    background: var(--white);
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(27, 60, 83, 0.1);
+}
+
+.qr-code-container {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 15px;
+    display: inline-block;
+    box-shadow: 0 4px 12px rgba(27, 60, 83, 0.08);
+}
+
+.publish-section {
+    background: var(--isabelline);
+    border-radius: 15px;
+}
+
+.form-check-input:checked {
+    background-color: var(--indigo-dye);
+    border-color: var(--indigo-dye);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+    .main-content {
+        margin-top: 70px;
+    }
+    
+    .welcome-card {
+        padding: 1.5rem;
+    }
+    
+    .stat-card .card-body {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .auth-container {
+        padding: 1.5rem;
+    }
+    
+    .form-panel {
+        padding: 1rem;
+    }
+    
+    .booking-content {
+        padding-top: 80px;
+    }
+    
+    .step-indicator .nav-link {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .room-card {
+        padding: 1rem;
+    }
+    
+    .room-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .success-icon {
+        font-size: 3.5rem;
+    }
+    
+    .confirmation-details {
+        padding: 1rem;
+    }
+    
+    .detail-item {
+        font-size: 0.9rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .btn,
+    .alert {
+        display: none !important;
+    }
+    
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+}

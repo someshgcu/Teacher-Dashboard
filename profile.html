@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Teacher Profile - Luxury Education Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/luxury-enhancements.css">
+</head>
+<body class="dashboard-page">
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top luxury-navbar">
+        <div class="container-fluid">
+            <button class="btn border-0 me-2 d-lg-none" onclick="history.back()">
+                <i class="fas fa-arrow-left fs-5" style="color: #1B3C53;"></i>
+            </button>
+            <button class="btn border-0 d-none d-lg-inline-block" id="sidebarToggle">
+                <i class="fas fa-bars fs-5" style="color: #1B3C53;"></i>
+            </button>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <a class="navbar-brand fw-bold" href="dashboard.html">EduLux</a>
+            <div class="d-flex align-items-center">
+                <div class="dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Teacher&background=1B3C53&color=fff" class="rounded-circle me-2" width="40" height="40" alt="Profile">
+                        <span class="d-none d-md-inline">Dr. Smith</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="index.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <aside class="fixed-sidebar d-none d-lg-block" id="desktopSidebar">
+        <div class="sidebar-header">
+            <h5 class="fw-bold mb-0">Navigation</h5>
+            <button class="btn border-0" id="sidebarClose">
+                <i class="fas fa-times" style="color: #1B3C53;"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-home me-2"></i>Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="booking.html"><i class="fas fa-calendar-plus me-2"></i>Book Classroom</a></li>
+                <li class="nav-item"><a class="nav-link" href="booking-history.html"><i class="fas fa-history me-2"></i>Booking History</a></li>
+                <li class="nav-item"><a class="nav-link" href="my-classes.html"><i class="fas fa-chalkboard-teacher me-2"></i>My Classes</a></li>
+                <li class="nav-item"><a class="nav-link" href="analytics.html"><i class="fas fa-chart-line me-2"></i>Analytics</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="offcanvas offcanvas-start luxury-sidebar" tabindex="-1" id="sidebar">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold">Navigation</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-home me-2"></i>Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="booking.html"><i class="fas fa-calendar-plus me-2"></i>Book Classroom</a></li>
+                <li class="nav-item"><a class="nav-link" href="booking-history.html"><i class="fas fa-history me-2"></i>Booking History</a></li>
+                <li class="nav-item"><a class="nav-link" href="my-classes.html"><i class="fas fa-chalkboard-teacher me-2"></i>My Classes</a></li>
+                <li class="nav-item"><a class="nav-link" href="analytics.html"><i class="fas fa-chart-line me-2"></i>Analytics</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="main-content with-sidebar">
+        <div class="container-fluid">
+
+
+            <div class="row justify-content-center">
+                <div class="col-12 col-xl-10">
+                    <div class="row g-4">
+                        <div class="col-lg-4">
+                            <div class="card luxury-card fade-in">
+                                <div class="card-body text-center p-4">
+                                    <div class="position-relative d-inline-block mb-3">
+                                        <img src="https://ui-avatars.com/api/?name=Dr+Smith&background=1B3C53&color=fff&size=150" class="rounded-circle" width="150" height="150" alt="Profile">
+                                        <button class="btn btn-sm btn-primary rounded-circle position-absolute bottom-0 end-0" style="width: 40px; height: 40px;">
+                                            <i class="fas fa-camera"></i>
+                                        </button>
+                                    </div>
+                                    <h3 class="fw-bold mb-1">Dr. John Smith</h3>
+                                    <p class="text-muted mb-3">Mathematics Department</p>
+                                    <div class="d-flex justify-content-center gap-2 mb-3">
+                                        <span class="badge badge-success-luxury">Active</span>
+                                        <span class="badge bg-light text-dark">Senior Professor</span>
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-primary btn-luxury"><i class="fas fa-edit me-2"></i>Edit Profile</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card luxury-card mt-4 fade-in-delay">
+                                <div class="card-header">
+                                    <h6 class="mb-0 fw-bold"><i class="fas fa-info-circle me-2"></i>Quick Info</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <small class="text-muted d-block mb-1">Employee ID</small>
+                                        <strong>EMP-2024-001</strong>
+                                    </div>
+                                    <div class="mb-3">
+                                        <small class="text-muted d-block mb-1">Department</small>
+                                        <strong>Mathematics</strong>
+                                    </div>
+                                    <div class="mb-3">
+                                        <small class="text-muted d-block mb-1">Joined Date</small>
+                                        <strong>January 15, 2020</strong>
+                                    </div>
+                                    <div>
+                                        <small class="text-muted d-block mb-1">Office</small>
+                                        <strong>Building A, Room 305</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-8">
+                            <div class="card luxury-card mb-4 fade-in">
+                                <div class="card-header">
+                                    <h5 class="mb-0 fw-bold"><i class="fas fa-user me-2"></i>Personal Information</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form>
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-semibold">Full Name</label>
+                                                <input type="text" class="form-control" value="Dr. John Smith" readonly>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-semibold">Email</label>
+                                                <input type="email" class="form-control" value="john.smith@edulux.edu" readonly>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-semibold">Phone</label>
+                                                <input type="tel" class="form-control" value="+1 (555) 123-4567" readonly>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label fw-semibold">Date of Birth</label>
+                                                <input type="date" class="form-control" value="1980-05-15" readonly>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label fw-semibold">Address</label>
+                                                <textarea class="form-control" rows="2" readonly>123 University Avenue, Education City, EC 12345</textarea>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="card luxury-card mb-4 fade-in-delay">
+                                <div class="card-header">
+                                    <h5 class="mb-0 fw-bold"><i class="fas fa-graduation-cap me-2"></i>Academic Qualifications</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3 pb-3 border-bottom">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="fw-bold mb-1">Ph.D. in Mathematics</h6>
+                                                <p class="text-muted mb-1">Stanford University</p>
+                                                <small class="text-muted">2010 - 2014</small>
+                                            </div>
+                                            <i class="fas fa-certificate fs-3" style="color: var(--indigo-dye);"></i>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 pb-3 border-bottom">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="fw-bold mb-1">M.Sc. in Applied Mathematics</h6>
+                                                <p class="text-muted mb-1">MIT</p>
+                                                <small class="text-muted">2008 - 2010</small>
+                                            </div>
+                                            <i class="fas fa-certificate fs-3" style="color: var(--indigo-dye);"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="fw-bold mb-1">B.Sc. in Mathematics</h6>
+                                                <p class="text-muted mb-1">Harvard University</p>
+                                                <small class="text-muted">2004 - 2008</small>
+                                            </div>
+                                            <i class="fas fa-certificate fs-3" style="color: var(--indigo-dye);"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card luxury-card fade-in">
+                                <div class="card-header">
+                                    <h5 class="mb-0 fw-bold"><i class="fas fa-chart-bar me-2"></i>Teaching Statistics</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row g-3">
+                                        <div class="col-sm-6">
+                                            <div class="p-3 bg-light rounded">
+                                                <small class="text-muted d-block mb-1">Total Classes Taught</small>
+                                                <h4 class="fw-bold mb-0" style="color: var(--indigo-dye);">1,248</h4>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="p-3 bg-light rounded">
+                                                <small class="text-muted d-block mb-1">Students Taught</small>
+                                                <h4 class="fw-bold mb-0" style="color: var(--indigo-dye);">3,567</h4>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="p-3 bg-light rounded">
+                                                <small class="text-muted d-block mb-1">Average Rating</small>
+                                                <h4 class="fw-bold mb-0" style="color: var(--indigo-dye);">4.8/5.0</h4>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="p-3 bg-light rounded">
+                                                <small class="text-muted d-block mb-1">Years of Experience</small>
+                                                <h4 class="fw-bold mb-0" style="color: var(--indigo-dye);">15+</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/luxury-features.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sidebar toggle functionality
+            const sidebar = document.getElementById('desktopSidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebarClose = document.getElementById('sidebarClose');
+
+            function toggleSidebar() {
+                sidebar.classList.toggle('open');
+                document.body.classList.toggle('sidebar-open');
+            }
+
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', toggleSidebar);
+            }
+            if (sidebarClose) {
+                sidebarClose.addEventListener('click', toggleSidebar);
+            }
+
+            // Initialize counter animations
+            if (window.initCounters) {
+                window.initCounters();
+            }
+        });
+    </script>
+</body>
+</html>

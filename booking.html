@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book Classroom - Luxury Education Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/luxury-enhancements.css">
+</head>
+<body class="booking-page">
+    <!-- Top Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light luxury-navbar">
+        <div class="container-fluid">
+            <button class="btn border-0 me-2" onclick="history.back()">
+                <i class="fas fa-arrow-left fs-5" style="color: #1B3C53;"></i>
+            </button>
+            <a class="navbar-brand fw-bold" href="dashboard.html">Book Classroom</a>
+        </div>
+    </nav>
+
+    <main class="booking-content">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10 col-xl-8">
+                    <!-- Progress Indicator -->
+                    <div class="card luxury-card mb-4 fade-in">
+                        <div class="card-body">
+                            <ul class="nav nav-pills nav-fill step-indicator mb-0" id="bookingSteps">
+                                <li class="nav-item">
+                                    <a class="nav-link active" href="#step1">
+                                        <div class="step-number">1</div>
+                                        <span class="d-none d-md-inline">Details</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#step2">
+                                        <div class="step-number">2</div>
+                                        <span class="d-none d-md-inline">Room</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#step3">
+                                        <div class="step-number">3</div>
+                                        <span class="d-none d-md-inline">Confirm</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Booking Form -->
+                    <div class="card luxury-card fade-in-delay">
+                        <div class="card-body p-4">
+                            <form id="bookingForm" class="needs-validation" novalidate>
+                                <!-- Step 1: Basic Details -->
+                                <div class="booking-step active" id="step1">
+                                    <h4 class="fw-bold mb-4">Booking Details</h4>
+                                    
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                <input type="text" class="form-control" id="subject" placeholder="Subject" required>
+                                                <label for="subject"><i class="fas fa-book me-2"></i>Subject</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                <select class="form-select" id="classType" required>
+                                                    <option value="">Select type</option>
+                                                    <option value="lecture">Lecture</option>
+                                                    <option value="lab">Laboratory</option>
+                                                    <option value="tutorial">Tutorial</option>
+                                                    <option value="seminar">Seminar</option>
+                                                </select>
+                                                <label for="classType"><i class="fas fa-chalkboard me-2"></i>Class Type</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                <input type="date" class="form-control" id="bookingDate" required>
+                                                <label for="bookingDate"><i class="fas fa-calendar me-2"></i>Date</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                <input type="number" class="form-control" id="duration" placeholder="Duration" min="1" max="8" required>
+                                                <label for="duration"><i class="fas fa-clock me-2"></i>Duration (hours)</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                <input type="time" class="form-control" id="startTime" required>
+                                                <label for="startTime"><i class="fas fa-hourglass-start me-2"></i>Start Time</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-floating">
+                                                <input type="number" class="form-control" id="students" placeholder="Students" min="1" required>
+                                                <label for="students"><i class="fas fa-users me-2"></i>Expected Students</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-floating">
+                                                <textarea class="form-control" id="requirements" placeholder="Requirements" style="height: 100px"></textarea>
+                                                <label for="requirements"><i class="fas fa-list me-2"></i>Special Requirements</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex justify-content-end mt-4">
+                                        <button type="button" class="btn btn-primary btn-luxury" onclick="nextStep(2)">
+                                            Next <i class="fas fa-arrow-right ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Step 2: Room Selection -->
+                                <div class="booking-step" id="step2">
+                                    <h4 class="fw-bold mb-4">Select Classroom</h4>
+                                    
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-sm-6 col-md-4">
+                                            <div class="room-card" data-room="301">
+                                                <div class="room-icon">
+                                                    <i class="fas fa-door-open"></i>
+                                                </div>
+                                                <h5 class="fw-bold mb-2">Room 301</h5>
+                                                <p class="text-muted mb-2">Capacity: 50 students</p>
+                                                <div class="room-features">
+                                                    <span class="badge bg-light text-dark me-1"><i class="fas fa-tv me-1"></i>Projector</span>
+                                                    <span class="badge bg-light text-dark"><i class="fas fa-wifi me-1"></i>WiFi</span>
+                                                </div>
+                                                <span class="badge bg-success mt-2">Available</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-4">
+                                            <div class="room-card" data-room="205">
+                                                <div class="room-icon">
+                                                    <i class="fas fa-flask"></i>
+                                                </div>
+                                                <h5 class="fw-bold mb-2">Lab 205</h5>
+                                                <p class="text-muted mb-2">Capacity: 30 students</p>
+                                                <div class="room-features">
+                                                    <span class="badge bg-light text-dark me-1"><i class="fas fa-microscope me-1"></i>Equipment</span>
+                                                    <span class="badge bg-light text-dark"><i class="fas fa-wifi me-1"></i>WiFi</span>
+                                                </div>
+                                                <span class="badge bg-success mt-2">Available</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-4">
+                                            <div class="room-card" data-room="hall-a">
+                                                <div class="room-icon">
+                                                    <i class="fas fa-building"></i>
+                                                </div>
+                                                <h5 class="fw-bold mb-2">Hall A</h5>
+                                                <p class="text-muted mb-2">Capacity: 100 students</p>
+                                                <div class="room-features">
+                                                    <span class="badge bg-light text-dark me-1"><i class="fas fa-microphone me-1"></i>Audio</span>
+                                                    <span class="badge bg-light text-dark"><i class="fas fa-tv me-1"></i>Screen</span>
+                                                </div>
+                                                <span class="badge bg-warning mt-2">Limited</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-4">
+                                            <div class="room-card" data-room="102">
+                                                <div class="room-icon">
+                                                    <i class="fas fa-door-open"></i>
+                                                </div>
+                                                <h5 class="fw-bold mb-2">Room 102</h5>
+                                                <p class="text-muted mb-2">Capacity: 40 students</p>
+                                                <div class="room-features">
+                                                    <span class="badge bg-light text-dark me-1"><i class="fas fa-tv me-1"></i>Smart Board</span>
+                                                    <span class="badge bg-light text-dark"><i class="fas fa-wifi me-1"></i>WiFi</span>
+                                                </div>
+                                                <span class="badge bg-success mt-2">Available</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-4">
+                                            <div class="room-card" data-room="lab-b">
+                                                <div class="room-icon">
+                                                    <i class="fas fa-laptop-code"></i>
+                                                </div>
+                                                <h5 class="fw-bold mb-2">Computer Lab B</h5>
+                                                <p class="text-muted mb-2">Capacity: 35 students</p>
+                                                <div class="room-features">
+                                                    <span class="badge bg-light text-dark me-1"><i class="fas fa-desktop me-1"></i>PCs</span>
+                                                    <span class="badge bg-light text-dark"><i class="fas fa-wifi me-1"></i>WiFi</span>
+                                                </div>
+                                                <span class="badge bg-success mt-2">Available</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-4">
+                                            <div class="room-card" data-room="403">
+                                                <div class="room-icon">
+                                                    <i class="fas fa-door-open"></i>
+                                                </div>
+                                                <h5 class="fw-bold mb-2">Room 403</h5>
+                                                <p class="text-muted mb-2">Capacity: 45 students</p>
+                                                <div class="room-features">
+                                                    <span class="badge bg-light text-dark me-1"><i class="fas fa-tv me-1"></i>Projector</span>
+                                                    <span class="badge bg-light text-dark"><i class="fas fa-chalkboard me-1"></i>Board</span>
+                                                </div>
+                                                <span class="badge bg-danger mt-2">Booked</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mt-4">
+                                        <button type="button" class="btn btn-outline-secondary" onclick="prevStep(1)">
+                                            <i class="fas fa-arrow-left me-2"></i>Back
+                                        </button>
+                                        <button type="button" class="btn btn-primary btn-luxury" onclick="nextStep(3)">
+                                            Next <i class="fas fa-arrow-right ms-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Step 3: Confirmation -->
+                                <div class="booking-step" id="step3">
+                                    <h4 class="fw-bold mb-4">Confirm Booking</h4>
+                                    
+                                    <div class="confirmation-summary">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <div class="summary-item">
+                                                    <label class="text-muted">Subject</label>
+                                                    <p class="fw-bold" id="summarySubject">-</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="summary-item">
+                                                    <label class="text-muted">Class Type</label>
+                                                    <p class="fw-bold" id="summaryType">-</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="summary-item">
+                                                    <label class="text-muted">Date & Time</label>
+                                                    <p class="fw-bold" id="summaryDateTime">-</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="summary-item">
+                                                    <label class="text-muted">Duration</label>
+                                                    <p class="fw-bold" id="summaryDuration">-</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="summary-item">
+                                                    <label class="text-muted">Room</label>
+                                                    <p class="fw-bold" id="summaryRoom">-</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="summary-item">
+                                                    <label class="text-muted">Students</label>
+                                                    <p class="fw-bold" id="summaryStudents">-</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="alert alert-info mt-4">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        Please review your booking details carefully before confirming.
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mt-4">
+                                        <button type="button" class="btn btn-outline-secondary" onclick="prevStep(2)">
+                                            <i class="fas fa-arrow-left me-2"></i>Back
+                                        </button>
+                                        <button type="submit" class="btn btn-primary btn-luxury">
+                                            <i class="fas fa-check-circle me-2"></i>Confirm Booking
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/luxury-features.js"></script>
+</body>
+</html>
