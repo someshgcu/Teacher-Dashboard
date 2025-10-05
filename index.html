@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Teacher Login - Education Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/luxury-enhancements.css">
+</head>
+<body class="login-page">
+    <div class="container-fluid vh-100 p-0">
+        <div class="row g-0 h-100">
+            <!-- Left Panel - Hero Image -->
+            <div class="col-lg-6 d-none d-lg-flex hero-panel">
+                <div class="hero-overlay">
+                    <div class="hero-content">
+                        <h1 class="display-3 fw-bold mb-4 fade-in">Welcome to Excellence</h1>
+                        <p class="lead fade-in-delay">Empowering educators with premium classroom management</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Login Form -->
+            <div class="col-lg-6 d-flex align-items-center justify-content-center form-panel">
+                <div class="auth-container">
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold mb-2">Teacher Portal</h2>
+                        <p class="text-muted">Sign in to manage your classrooms</p>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="loginForm" class="needs-validation" novalidate>
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+                            <label for="email"><i class="fas fa-envelope me-2"></i>Email address</label>
+                            <div class="invalid-feedback">Please enter a valid email</div>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="password" class="form-control" id="password" placeholder="Password" required>
+                            <label for="password"><i class="fas fa-lock me-2"></i>Password</label>
+                            <div class="invalid-feedback">Password is required</div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="remember">
+                                <label class="form-check-label" for="remember">Remember me</label>
+                            </div>
+                            <a href="#" class="text-decoration-none">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mb-3 btn-luxury">
+                            Sign In <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+
+                        <div class="divider mb-3">
+                            <span>or continue with</span>
+                        </div>
+
+                        <div class="row g-2 mb-4">
+                            <div class="col-6">
+                                <button type="button" class="btn btn-outline-secondary w-100">
+                                    <i class="fab fa-google"></i> Google
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button type="button" class="btn btn-outline-secondary w-100">
+                                    <i class="fab fa-microsoft"></i> Microsoft
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="text-center mb-0">
+                            Don't have an account? <a href="#" id="showSignup" class="fw-bold text-decoration-none">Sign Up</a>
+                        </p>
+                    </form>
+
+                    <!-- Signup Form (Hidden by default) -->
+                    <form id="signupForm" class="needs-validation d-none" novalidate>
+                        <div class="form-floating mb-3">
+                            <input type="text" class="form-control" id="fullName" placeholder="Full Name" required>
+                            <label for="fullName"><i class="fas fa-user me-2"></i>Full Name</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control" id="signupEmail" placeholder="name@example.com" required>
+                            <label for="signupEmail"><i class="fas fa-envelope me-2"></i>Email address</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="password" class="form-control" id="signupPassword" placeholder="Password" required>
+                            <label for="signupPassword"><i class="fas fa-lock me-2"></i>Password</label>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" required>
+                            <label for="confirmPassword"><i class="fas fa-lock me-2"></i>Confirm Password</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mb-3 btn-luxury">
+                            Create Account <i class="fas fa-user-plus ms-2"></i>
+                        </button>
+
+                        <p class="text-center mb-0">
+                            Already have an account? <a href="#" id="showLogin" class="fw-bold text-decoration-none">Sign In</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
