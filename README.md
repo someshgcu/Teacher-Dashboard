@@ -1,4 +1,11 @@
-# Luxury Teacher Module Web Application
+# 🎓 EduLux - Premium Teacher Module Web Application
+
+A sophisticated, luxury-designed web application for teachers to manage classroom bookings, track analytics, and organize their teaching activities with premium user experience.
+
+![EduLux Preview](https://img.shields.io/badge/Status-Live-brightgreen) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
+
+## 🚀 Live Demo
+🌐 **[View Live Demo](https://someshgcu.github.io/teacher-model/)**
 
 A premium, enterprise-level Teacher Module web application built with HTML5, CSS3, Bootstrap 5, and vanilla JavaScript. Features stunning animations, luxury aesthetics, and comprehensive responsive design.
 
