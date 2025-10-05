@@ -22,7 +22,7 @@
             <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <a class="navbar-brand fw-bold" href="dashboard.html">EduLux</a>
+            <a class="navbar-brand fw-bold" href="index.html">EduLux</a>
             <div class="d-flex align-items-center">
                 <div class="dropdown">
                     <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
@@ -32,8 +32,6 @@
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
                         <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="index.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
                     </ul>
                 </div>
             </div>
@@ -49,7 +47,7 @@
         </div>
         <nav class="sidebar-nav">
             <ul class="nav flex-column">
-                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-home me-2"></i>Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-2"></i>Dashboard</a></li>
                 <li class="nav-item"><a class="nav-link" href="booking.html"><i class="fas fa-calendar-plus me-2"></i>Book Classroom</a></li>
                 <li class="nav-item"><a class="nav-link" href="booking-history.html"><i class="fas fa-history me-2"></i>Booking History</a></li>
                 <li class="nav-item"><a class="nav-link active" href="my-classes.html"><i class="fas fa-chalkboard-teacher me-2"></i>My Classes</a></li>
@@ -65,7 +63,7 @@
         </div>
         <div class="offcanvas-body">
             <ul class="nav flex-column">
-                <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-home me-2"></i>Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-2"></i>Dashboard</a></li>
                 <li class="nav-item"><a class="nav-link" href="booking.html"><i class="fas fa-calendar-plus me-2"></i>Book Classroom</a></li>
                 <li class="nav-item"><a class="nav-link" href="booking-history.html"><i class="fas fa-history me-2"></i>Booking History</a></li>
                 <li class="nav-item"><a class="nav-link active" href="my-classes.html"><i class="fas fa-chalkboard-teacher me-2"></i>My Classes</a></li>
@@ -85,6 +83,16 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Add Class Button -->
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <button class="btn btn-lg luxury-btn" id="addClassBtn" onclick="location.href='booking.html'" style="background: var(--indigo-dye); color: var(--white); border: none; padding: 12px 32px; border-radius: 16px; font-weight: 600; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);">
+                        <i class="fas fa-plus me-2"></i>Create New Class
+                    </button>
+                </div>
+            </div>
+
             <div class="row g-4 mb-4">
                 <div class="col-sm-6 col-lg-3">
                     <div class="card stat-card h-100">
@@ -295,15 +303,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Add Class Button -->
-            <div class="row mt-4">
-                <div class="col-12 text-center">
-                    <button class="btn btn-lg luxury-btn" id="addClassBtn" style="background: var(--indigo-dye); color: var(--white); border: none; padding: 12px 32px; border-radius: 16px; font-weight: 600; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);">
-                        <i class="fas fa-plus me-2"></i>Create New Class
-                    </button>
-                </div>
-            </div>
         </div>
     </main>
 
@@ -441,26 +440,6 @@
                     this.style.transform = 'translateY(0)';
                     this.style.boxShadow = '';
                 });
-
-                addClassBtn.addEventListener('click', function() {
-                    // Add click animation
-                    this.style.transform = 'scale(0.98)';
-                    
-                    // Show loading state
-                    const originalText = this.innerHTML;
-                    this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating...';
-                    this.disabled = true;
-
-                    setTimeout(() => {
-                        this.style.transform = 'scale(1)';
-                        this.innerHTML = originalText;
-                        this.disabled = false;
-                        
-                        if (window.showNotification) {
-                            window.showNotification('Class creation wizard coming soon!', 'info');
-                        }
-                    }, 2000);
-                });
             }
 
             // Add keyboard shortcuts
@@ -468,7 +447,7 @@
                 // Ctrl/Cmd + N for new class
                 if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
                     e.preventDefault();
-                    if (addClassBtn) addClassBtn.click();
+                    window.location.href = 'booking.html';
                 }
                 
                 // ESC to close any open menus

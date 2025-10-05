@@ -3,118 +3,321 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Teacher Login - Education Platform</title>
+    <title>Teacher Dashboard - For Classroom booking</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/luxury-enhancements.css">
 </head>
-<body class="login-page">
-    <div class="container-fluid vh-100 p-0">
-        <div class="row g-0 h-100">
-            <!-- Left Panel - Hero Image -->
-            <div class="col-lg-6 d-none d-lg-flex hero-panel">
-                <div class="hero-overlay">
-                    <div class="hero-content">
-                        <h1 class="display-3 fw-bold mb-4 fade-in">Welcome to Excellence</h1>
-                        <p class="lead fade-in-delay">Empowering educators with premium classroom management</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Panel - Login Form -->
-            <div class="col-lg-6 d-flex align-items-center justify-content-center form-panel">
-                <div class="auth-container">
-                    <div class="text-center mb-5">
-                        <h2 class="fw-bold mb-2">Teacher Portal</h2>
-                        <p class="text-muted">Sign in to manage your classrooms</p>
-                    </div>
-
-                    <!-- Login Form -->
-                    <form id="loginForm" class="needs-validation" novalidate>
-                        <div class="form-floating mb-3">
-                            <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
-                            <label for="email"><i class="fas fa-envelope me-2"></i>Email address</label>
-                            <div class="invalid-feedback">Please enter a valid email</div>
-                        </div>
-
-                        <div class="form-floating mb-3">
-                            <input type="password" class="form-control" id="password" placeholder="Password" required>
-                            <label for="password"><i class="fas fa-lock me-2"></i>Password</label>
-                            <div class="invalid-feedback">Password is required</div>
-                        </div>
-
-                        <div class="d-flex justify-content-between align-items-center mb-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="remember">
-                                <label class="form-check-label" for="remember">Remember me</label>
-                            </div>
-                            <a href="#" class="text-decoration-none">Forgot password?</a>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary w-100 mb-3 btn-luxury">
-                            Sign In <i class="fas fa-arrow-right ms-2"></i>
-                        </button>
-
-                        <div class="divider mb-3">
-                            <span>or continue with</span>
-                        </div>
-
-                        <div class="row g-2 mb-4">
-                            <div class="col-6">
-                                <button type="button" class="btn btn-outline-secondary w-100">
-                                    <i class="fab fa-google"></i> Google
-                                </button>
-                            </div>
-                            <div class="col-6">
-                                <button type="button" class="btn btn-outline-secondary w-100">
-                                    <i class="fab fa-microsoft"></i> Microsoft
-                                </button>
-                            </div>
-                        </div>
-
-                        <p class="text-center mb-0">
-                            Don't have an account? <a href="#" id="showSignup" class="fw-bold text-decoration-none">Sign Up</a>
-                        </p>
-                    </form>
-
-                    <!-- Signup Form (Hidden by default) -->
-                    <form id="signupForm" class="needs-validation d-none" novalidate>
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" id="fullName" placeholder="Full Name" required>
-                            <label for="fullName"><i class="fas fa-user me-2"></i>Full Name</label>
-                        </div>
-
-                        <div class="form-floating mb-3">
-                            <input type="email" class="form-control" id="signupEmail" placeholder="name@example.com" required>
-                            <label for="signupEmail"><i class="fas fa-envelope me-2"></i>Email address</label>
-                        </div>
-
-                        <div class="form-floating mb-3">
-                            <input type="password" class="form-control" id="signupPassword" placeholder="Password" required>
-                            <label for="signupPassword"><i class="fas fa-lock me-2"></i>Password</label>
-                        </div>
-
-                        <div class="form-floating mb-3">
-                            <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" required>
-                            <label for="confirmPassword"><i class="fas fa-lock me-2"></i>Confirm Password</label>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary w-100 mb-3 btn-luxury">
-                            Create Account <i class="fas fa-user-plus ms-2"></i>
-                        </button>
-
-                        <p class="text-center mb-0">
-                            Already have an account? <a href="#" id="showLogin" class="fw-bold text-decoration-none">Sign In</a>
-                        </p>
-                    </form>
+<body class="dashboard-page">
+    <!-- Top Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top luxury-navbar">
+        <div class="container-fluid">
+            <button class="btn border-0 d-none d-lg-inline-block" type="button" id="sidebarToggle">
+                <i class="fas fa-bars fs-5"></i>
+            </button>
+            <button class="btn border-0 d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar">
+                <i class="fas fa-bars fs-5"></i>
+            </button>
+            <a class="navbar-brand fw-bold" href="#">EduLux</a>
+            <div class="d-flex align-items-center">
+                <button class="btn me-2 d-none d-md-inline-block pulse-animation" style="background: #1B3C53; color: white; border: none; padding: 0.75rem 2rem; font-weight: 600; border-radius: 8px;" onclick="location.href='booking.html'">
+                    <i class="fas fa-plus-circle me-2"></i>Book Classroom
+                </button>
+                <div class="dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Teacher&background=1B3C53&color=fff" class="rounded-circle me-2" width="40" height="40" alt="Profile">
+                        <span class="d-none d-md-inline">Dr. Smith</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="profile.html"><i class="fas fa-user me-2"></i>Profile</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                    </ul>
                 </div>
             </div>
         </div>
+    </nav>
+
+    <!-- Fixed Sidebar for Desktop -->
+    <aside class="fixed-sidebar d-none d-lg-block" id="desktopSidebar">
+        <div class="sidebar-header">
+            <h5 class="fw-bold mb-0">Navigation</h5>
+            <button class="btn btn-sm border-0" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="nav flex-column sidebar-nav">
+            <li class="nav-item">
+                <a class="nav-link active" href="index.html"><i class="fas fa-home me-2"></i>Dashboard</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="booking.html"><i class="fas fa-calendar-plus me-2"></i>Book Classroom</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="booking-history.html"><i class="fas fa-history me-2"></i>Booking History</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="my-classes.html"><i class="fas fa-chalkboard-teacher me-2"></i>My Classes</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="analytics.html"><i class="fas fa-chart-line me-2"></i>Analytics</a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Mobile Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start luxury-sidebar d-lg-none" tabindex="-1" id="sidebar">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title fw-bold">Navigation</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html"><i class="fas fa-home me-2"></i>Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="booking.html"><i class="fas fa-calendar-plus me-2"></i>Book Classroom</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="booking-history.html"><i class="fas fa-history me-2"></i>Booking History</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="my-classes.html"><i class="fas fa-chalkboard-teacher me-2"></i>My Classes</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="analytics.html"><i class="fas fa-chart-line me-2"></i>Analytics</a>
+                </li>
+            </ul>
+        </div>
     </div>
 
+    <!-- Main Content -->
+    <main class="main-content with-sidebar">
+        <div class="container-fluid">
+            <!-- Welcome Section -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="welcome-card fade-in">
+                        <h1 class="display-5 fw-bold mb-2">Welcome back, Dr. Smith</h1>
+                        <p class="lead mb-3">Manage your classroom bookings with ease</p>
+                        <button class="btn btn-lg d-md-none" style="background: #1B3C53; color: white; border: none; padding: 0.75rem 2rem; font-weight: 600; border-radius: 8px;" onclick="location.href='booking.html'">
+                            <i class="fas fa-plus-circle me-2"></i>Book Classroom
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <div class="card stat-card h-100 fade-in">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <p class="text-muted mb-2" style="font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Total Bookings</p>
+                                    <h2 class="fw-bold mb-0 counter" data-target="48" style="font-size: 2.5rem; font-family: 'Montserrat', sans-serif;">0</h2>
+                                </div>
+                                <div class="stat-icon bg-primary">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                            </div>
+                            <div class="trend-indicator trend-up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>12% from last month</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <div class="card stat-card h-100 fade-in-delay">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <p class="text-muted mb-2" style="font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Upcoming Classes</p>
+                                    <h2 class="fw-bold mb-0 counter" data-target="12" style="font-size: 2.5rem; font-family: 'Montserrat', sans-serif;">0</h2>
+                                </div>
+                                <div class="stat-icon bg-success">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                            </div>
+                            <div class="badge badge-info-luxury">
+                                <i class="fas fa-clock me-1"></i>Next in 2 hours
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <div class="card stat-card h-100 fade-in">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <p class="text-muted mb-2" style="font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Total Students</p>
+                                    <h2 class="fw-bold mb-0 counter" data-target="324" style="font-size: 2.5rem; font-family: 'Montserrat', sans-serif;">0</h2>
+                                </div>
+                                <div class="stat-icon bg-warning">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                            </div>
+                            <div class="trend-indicator trend-up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>8% increase</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <div class="card stat-card h-100 fade-in-delay">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <p class="text-muted mb-2" style="font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Completion Rate</p>
+                                    <h2 class="fw-bold mb-0" style="font-size: 2.5rem; font-family: 'Montserrat', sans-serif;"><span class="counter" data-target="96">0</span>%</h2>
+                                </div>
+                                <div class="stat-icon bg-info">
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                            </div>
+                            <div class="badge badge-success-luxury">
+                                <i class="fas fa-check-circle me-1"></i>Excellent
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking History Table -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card luxury-card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0 fw-bold">Recent Bookings</h5>
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-filter me-1"></i>Filter</button>
+                                <button class="btn btn-sm btn-outline-secondary"><i class="fas fa-download me-1"></i>Export</button>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-luxury mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Room</th>
+                                            <th>Date</th>
+                                            <th>Time</th>
+                                            <th>Subject</th>
+                                            <th class="d-none d-md-table-cell">Students</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Room 301</strong></td>
+                                            <td>Dec 15, 2024</td>
+                                            <td>09:00 AM</td>
+                                            <td>Mathematics</td>
+                                            <td class="d-none d-md-table-cell">45</td>
+                                            <td><span class="badge badge-success-luxury">Confirmed</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="action-btn tooltip-luxury" data-tooltip="View" onclick="location.href='booking-details.html?id=1'"><i class="fas fa-eye"></i></button>
+                                                    <button class="action-btn tooltip-luxury" data-tooltip="Cancel"><i class="fas fa-times"></i></button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Lab 205</strong></td>
+                                            <td>Dec 16, 2024</td>
+                                            <td>02:00 PM</td>
+                                            <td>Physics</td>
+                                            <td class="d-none d-md-table-cell">30</td>
+                                            <td><span class="badge badge-warning-luxury">Pending</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="action-btn tooltip-luxury" data-tooltip="View" onclick="location.href='booking-details.html?id=2'"><i class="fas fa-eye"></i></button>
+                                                    <button class="action-btn tooltip-luxury" data-tooltip="Cancel"><i class="fas fa-times"></i></button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Hall A</strong></td>
+                                            <td>Dec 18, 2024</td>
+                                            <td>11:00 AM</td>
+                                            <td>Chemistry</td>
+                                            <td class="d-none d-md-table-cell">60</td>
+                                            <td><span class="badge badge-success-luxury">Confirmed</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="action-btn tooltip-luxury" data-tooltip="View" onclick="location.href='booking-details.html?id=3'"><i class="fas fa-eye"></i></button>
+                                                    <button class="action-btn tooltip-luxury" data-tooltip="Cancel"><i class="fas fa-times"></i></button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Room 102</strong></td>
+                                            <td>Dec 20, 2024</td>
+                                            <td>03:30 PM</td>
+                                            <td>Biology</td>
+                                            <td class="d-none d-md-table-cell">35</td>
+                                            <td><span class="badge badge-info-luxury">Upcoming</span></td>
+                                            <td>
+                                                <div class="action-buttons">
+                                                    <button class="action-btn tooltip-luxury" data-tooltip="View" onclick="location.href='booking-details.html?id=4'"><i class="fas fa-eye"></i></button>
+                                                    <button class="action-btn tooltip-luxury" data-tooltip="Cancel"><i class="fas fa-times"></i></button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer d-flex justify-content-between align-items-center">
+                            <small class="text-muted">Showing 4 of 48 bookings</small>
+                            <nav>
+                                <ul class="pagination pagination-sm mb-0">
+                                    <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                    <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/luxury-features.js"></script>
+    <script>
+        // Sidebar toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const sidebarClose = document.getElementById('sidebarClose');
+            const sidebar = document.getElementById('desktopSidebar');
+            
+            function toggleSidebar() {
+                sidebar.classList.toggle('open');
+                document.body.classList.toggle('sidebar-open');
+            }
+            
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', toggleSidebar);
+            }
+            
+            if (sidebarClose) {
+                sidebarClose.addEventListener('click', toggleSidebar);
+            }
+        });
+    </script>
 </body>
 </html>
